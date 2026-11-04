@@ -1,8 +1,8 @@
 import React from "react";
 import ButtonOne from "../Shared/ButtonOne";
 import zeeshan from "../assets/zeeshan.png";
-import NavbarList from "../Shared/NavbarList";
-import { ArrowDownToLine , BriefcaseBusiness } from "lucide-react";
+import CV from "../../public/Zeeshan_CV.pdf";
+import { ArrowDownToLine, BriefcaseBusiness } from "lucide-react";
 
 const Header = () => {
   return (
@@ -48,6 +48,8 @@ const Header = () => {
         <div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
 
           <ButtonOne
+            link={CV}
+            download="Zeeshan_CV.pdf"
             name="Download CV"
             color="black"
             icon={<ArrowDownToLine size={18} />}
