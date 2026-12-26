@@ -11,7 +11,6 @@ const ProjectCard = ({ image, title, description, link, githubLink }) => {
         <img
           src={image}
           alt={`${title} project preview`}
-          loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />

@@ -7,10 +7,12 @@ import About from "./Widgets/About";
 import Service from "./Widgets/Service";
 import Contact from "./Widgets/Contact";
 import Footer from "./Layout/footer";
+import PageLoader from "./components/PageLoader";
 
 const App = () => {
   return (
     <MotionConfig reducedMotion="user">
+      <PageLoader />
       <div className="min-h-screen w-full bg-[var(--white)] text-[var(--black)] overflow-x-clip">
         <Navbar />
         <Header />
