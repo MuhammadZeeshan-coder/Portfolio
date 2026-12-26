@@ -1,17 +1,17 @@
-// SkillCard.jsx
-const SkillCard = (item) => {
-    return (
-        <div
-            className="w-fit bg-transparent border border-gray-300 rounded-2xl px-3 py-1 flex justify-center items-center gap-1"
-        >
-            <div className={`w-fit h-fit flex justify-center text-2xl rounded-lg`}>
-                {item.image}
-            </div>
-            <div className="mb-2">
-                <h2 className="mt-3 text-sm font-bold" style={{ fontFamily: "poppins" }}>{item.title}</h2>
-            </div>
-        </div>
-    );
+const SkillCard = ({ image, title }) => {
+  return (
+    <div className="flex w-fit items-center gap-2.5 rounded-2xl border border-gray-300 bg-white px-4 py-2 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--green)] hover:shadow-md">
+      <div className="flex items-center justify-center text-2xl" aria-hidden="true">
+        {image}
+      </div>
+      <h3
+        className="text-sm font-bold text-[var(--black)] whitespace-nowrap"
+        style={{ fontFamily: "Poppins, sans-serif" }}
+      >
+        {title}
+      </h3>
+    </div>
+  );
 };
 
 export default SkillCard;

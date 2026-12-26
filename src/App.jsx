@@ -1,29 +1,30 @@
-import React from 'react'
-import Navbar from './Layout/Navbar'
-import Header from './Widgets/Header'
-import HeaderBg from './assets/hero-bg.png'
-import Project from './Widgets/Project'
-import TechStack from './Widgets/TechStack'
-import Service from './Widgets/Service'
-import About from './Widgets/About'
-import Contact from './Widgets/Contact'
+import { MotionConfig } from "framer-motion";
+import Navbar from "./Layout/Navbar";
+import Header from "./Widgets/Header";
+import Project from "./Widgets/Project";
+import TechStack from "./Widgets/TechStack";
+import About from "./Widgets/About";
+import Service from "./Widgets/Service";
+import Contact from "./Widgets/Contact";
+import Footer from "./Layout/footer";
 
 const App = () => {
   return (
-    <div>
-      <Navbar />
-      <div
-        className='bg-cover pt-24'
-        style={{ backgroundImage: `url(${HeaderBg})` }}>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full bg-[var(--white)] text-[var(--black)] overflow-x-clip">
+        <Navbar />
         <Header />
+        <main>
+          <Project />
+          <TechStack />
+          <About />
+          <Service />
+          <Contact />
+        </main>
+        <Footer />
       </div>
-      <Project />
-      <TechStack />
-      <About />
-      <Service />
-      <Contact />
-    </div>
-  )
-}
+    </MotionConfig>
+  );
+};
 
-export default App
+export default App;

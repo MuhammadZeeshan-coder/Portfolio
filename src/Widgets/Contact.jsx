@@ -1,36 +1,34 @@
-import React, { useState } from 'react'
-import SemiHeading from '../Shared/SemiHeading'
-import { Mail, MapPin, Phone, Send } from 'lucide-react'
-import BoxTwo from '../Shared/BoxTwo'
+import { useState } from "react";
+import { CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
+import SemiHeading from "../Shared/SemiHeading";
+import BoxTwo from "../Shared/BoxTwo";
+import { Reveal } from "../components/MotionPrimitives";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    email: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-    const [formData, setFormData] = useState({
-        name: '',
-        company: '',
-        email: '',
-        message: ''
-    })
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+    if (submitted) setSubmitted(false);
+  };
 
-    const handleChange = (e) => {
-        const { id, value } = e.target
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-        setFormData((prev) => ({
-            ...prev,
-            [id]: value
-        }))
-    }
+    const { name, company, email, message } = formData;
+    const phoneNumber = "923103696838";
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
-
-        const { name, company, email, message } = formData
-
-        // Your WhatsApp number
-        const phoneNumber = '923103696838'
-
-        // WhatsApp message
-        const whatsappMessage = `
+    const whatsappMessage = `
 Hello Muhammad Zeeshan,
 
 I found your portfolio and would like to discuss a project with you.
@@ -38,160 +36,171 @@ I found your portfolio and would like to discuss a project with you.
 *Client Details:*
 
 Name: ${name}
-Company: ${company || 'Not provided'}
+Company: ${company || "Not provided"}
 Email: ${email}
 
 *Project Message:*
 ${message}
 
 Looking forward to hearing from you.
-        `.trim()
+    `.trim();
 
-        // Encode message for URL
-        const encodedMessage = encodeURIComponent(whatsappMessage)
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
-        // Open WhatsApp
-        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
-        window.open(whatsappURL, '_blank')
+    setSubmitted(true);
+    setFormData({
+      name: "",
+      company: "",
+      email: "",
+      message: "",
+    });
+  };
 
-        // Optional: Reset form after submission
-        setFormData({
-            name: '',
-            company: '',
-            email: '',
-            message: ''
-        })
-    }
+  const inputClasses =
+    "w-full rounded-xl border border-[var(--green)] bg-white px-4 py-3 text-sm sm:text-base text-[var(--black)] placeholder:text-gray-400 transition-all duration-200 focus:border-[var(--black)] focus:outline-none focus:ring-2 focus:ring-[var(--green)]/40";
 
-    return (
-        <section className="py-12 md:py-20" id="contact">
-            <div className="container mx-auto xl:px-25 lg:px-15 px-0">
+  return (
+    <section
+      id="contact"
+      className="bg-[var(--white)] py-16 sm:py-20 px-5 sm:px-8 lg:px-12"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Contact Information */}
+          <Reveal>
+            <SemiHeading h5="Contact" h2="let's work together !" />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <p
+              className="mt-3 text-sm sm:text-base text-[var(--black)]/80 max-w-md"
+              style={{ fontFamily: "Poppins, sans-serif" }}
+            >
+              I am currently available for work. Let&apos;s talk about your
+              project.
+            </p>
 
-                    {/* Contact Information */}
-                    <div className="mx-4 lg:mx-0">
-                        <SemiHeading
-                            h5="Contact"
-                            h2="let's work together !"
-                        />
+            <div className="mt-7 space-y-3">
+              <BoxTwo
+                icon={<Mail size={20} />}
+                title="Email"
+                value="mzeeshan151109@gmail.com"
+                href="mailto:mzeeshan151109@gmail.com"
+              />
 
-                        <p
-                            className="mt-3 text-sm sm:text-base"
-                            style={{ fontFamily: 'Poppins' }}
-                        >
-                            I am currently available for work.
-                            Let's talk about your project.
-                        </p>
+              <BoxTwo
+                icon={<MapPin size={20} />}
+                title="Location"
+                value="Karachi, Pakistan"
+              />
 
-                        <div className="mt-8 space-y-4">
+              <BoxTwo
+                icon={<Phone size={20} />}
+                title="Phone"
+                value="+92 3103696838"
+                href="https://wa.me/923103696838"
+              />
+            </div>
+          </Reveal>
 
-                            <BoxTwo
-                                icon={<Mail size={22} />}
-                                title="Email"
-                                value="mzeeshan151109@gmail.com"
-                            />
-
-                            <BoxTwo
-                                icon={<MapPin size={22} />}
-                                title="Location"
-                                value="Karachi, Pakistan"
-                            />
-
-                            <BoxTwo
-                                icon={<Phone size={22} />}
-                                title="Phone"
-                                value="+92 3103696838"
-                            />
-
-                        </div>
-                    </div>
-
-
-                    {/* Contact Form */}
-                    <div className="w-full">
-
-                        <form
-                            onSubmit={handleSubmit}
-                            className="text-black p-4 sm:p-6 rounded-lg space-y-4 w-full"
-                        >
-
-                            {/* Name + Company */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                                <div>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        placeholder="Your Name"
-                                        required
-                                        className="w-full rounded-lg p-3 bg-white border border-(--green) focus:outline-none"
-                                    />
-                                </div>
-
-                                <div>
-                                    <input
-                                        type="text"
-                                        id="company"
-                                        value={formData.company}
-                                        onChange={handleChange}
-                                        placeholder="Your Company Name"
-                                        className="w-full rounded-lg p-3 bg-white border border-(--green) focus:outline-none"
-                                    />
-                                </div>
-
-                            </div>
-
-
-                            {/* Email */}
-                            <div>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="Your Email"
-                                    required
-                                    className="w-full p-3 rounded-lg bg-white border border-(--green) focus:outline-none"
-                                />
-                            </div>
-
-
-                            {/* Message */}
-                            <div>
-                                <textarea
-                                    id="message"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    placeholder="Message"
-                                    rows="5"
-                                    required
-                                    className="w-full p-3 rounded-lg bg-white border border-(--green) focus:outline-none resize-none"
-                                ></textarea>
-                            </div>
-
-
-                            {/* Submit Button */}
-                            <button
-                                type="submit"
-                                className="w-full bg-(--green) text-black border border-(--green) flex gap-2 justify-center items-center hover:text-black hover:bg-(--white) duration-300 py-3 px-6 rounded-full transition"
-                            >
-                                Send Message
-                                <Send size={18} />
-                            </button>
-
-                        </form>
-
-                    </div>
-
+          {/* Contact Form */}
+          <Reveal delay={0.1}>
+            <form
+              onSubmit={handleSubmit}
+              className="w-full rounded-2xl border border-gray-200 bg-white/70 p-5 sm:p-7 shadow-sm space-y-4"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="sr-only">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your Name"
+                    required
+                    autoComplete="name"
+                    className={inputClasses}
+                  />
                 </div>
 
-            </div>
-        </section>
-    )
-}
+                <div>
+                  <label htmlFor="company" className="sr-only">
+                    Your Company Name
+                  </label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    placeholder="Your Company Name"
+                    autoComplete="organization"
+                    className={inputClasses}
+                  />
+                </div>
+              </div>
 
-export default Contact
+              <div>
+                <label htmlFor="email" className="sr-only">
+                  Your Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Your Email"
+                  required
+                  autoComplete="email"
+                  className={inputClasses}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="sr-only">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Message"
+                  rows={5}
+                  required
+                  className={`${inputClasses} resize-none`}
+                />
+              </div>
+
+              {submitted && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--green)] bg-[var(--green)]/15 px-4 py-2.5 text-sm font-medium text-[var(--black)]"
+                >
+                  <CheckCircle2 size={18} className="shrink-0 text-[var(--black)]" />
+                  <span>Opening WhatsApp with your message details.</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="btn-green inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-all duration-300 cursor-pointer active:scale-[0.98]"
+              >
+                Send Message
+                <Send size={17} />
+              </button>
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;

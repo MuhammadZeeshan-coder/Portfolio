@@ -1,14 +1,22 @@
-// TechStack.jsx
-import SkillCard from "../Shared/SkillCard";
+import SkillCard from "./SkillCard";
 
 const Skill = ({ skills }) => {
-  const loopSkills = [...skills, ...skills, ...skills]; // 🔥 spread operator
+  const loopSkills = [...skills, ...skills, ...skills];
 
   return (
-    <div className="w-full overflow-hidden bg-transparent py-12">
-      <div className="slider-track gap-6">
+    <div className="slider-wrapper relative w-full overflow-hidden bg-transparent py-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent"
+      />
+
+      <div className="slider-track gap-6 pr-6">
         {loopSkills.map((skill, index) => (
-          <SkillCard key={index} {...skill} />
+          <SkillCard key={`${skill.title}-${index}`} {...skill} />
         ))}
       </div>
     </div>

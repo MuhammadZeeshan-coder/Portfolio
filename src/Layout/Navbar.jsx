@@ -1,53 +1,89 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, MoveUpRight, X } from "lucide-react";
 import NavbarList from "../Shared/NavbarList";
 import ButtonOne from "../Shared/ButtonOne";
-import { MoveUpRight, Menu, X } from "lucide-react";
+import { EASE_OUT } from "../components/motionConfig";
+
+const NAV_ITEMS = [
+  { id: "hero", link: "#hero", name: "Home" },
+  { id: "project", link: "#project", name: "Projects" },
+  { id: "tech-stack", link: "#tech-stack", name: "Tech Stack" },
+  { id: "about", link: "#about", name: "About Me" },
+  { id: "services", link: "#services", name: "Services" },
+  { id: "contact", link: "#contact", name: "Contact" },
+];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("hero");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px", threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8">
-      {/* Navbar */}
+    <nav
+      aria-label="Primary navigation"
+      className="fixed top-0 left-0 z-50 w-full px-4 sm:px-6 lg:px-8"
+    >
       <div
-        className={`max-w-7xl mx-auto transition-all duration-300 rounded-full
-        flex items-center justify-between gap-0 navbar container px-6
-        ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-6 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 backdrop-blur-xl shadow-lg py-3 mt-3"
+            ? "mt-3 bg-white/85 py-3 shadow-[0_12px_32px_-12px_rgba(11,19,43,0.16)] backdrop-blur-xl"
             : "bg-transparent py-5"
         }`}
       >
         {/* Logo */}
         <a
-          href="#"
-          className="text-2xl md:text-3xl font-bold whitespace-nowrap"
-          style={{ fontFamily: "Poppins" }}
+          href="#hero"
+          className="text-2xl md:text-3xl font-bold whitespace-nowrap text-[var(--black)]"
+          style={{ fontFamily: "Poppins, sans-serif" }}
         >
           Zeeshan.
         </a>
 
         {/* Desktop Menu */}
         <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
-          <NavbarList link="#" name="Home" />
-          <NavbarList link="#about" name="About Me" />
-          <NavbarList link="#tech-stack" name="Tech Stack" />
-          <NavbarList link="#project" name="Projects" />
-          <NavbarList link="#services" name="Services" />
-          <NavbarList link="#contact" name="Contact" />
+          {NAV_ITEMS.map((item) => (
+            <NavbarList
+              key={item.id}
+              link={item.link}
+              name={item.name}
+              isActive={activeId === item.id}
+            />
+          ))}
         </ul>
 
         {/* Desktop Button */}
@@ -55,66 +91,58 @@ const Navbar = () => {
           <ButtonOne
             link="#contact"
             name="Hire Me"
-            icon={<MoveUpRight size={20} />}
+            icon={<MoveUpRight size={18} />}
             color="white"
           />
         </div>
 
         {/* Mobile Menu Button */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden p-2 rounded-lg transition"
-          aria-label="Toggle Menu"
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="lg:hidden rounded-lg p-2 text-[var(--black)] transition hover:bg-black/5"
+          aria-label={menuOpen ? "Close Menu" : "Toggle Menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-menu"
         >
-          {menuOpen ? <X size={30} /> : <Menu size={30} />}
+          {menuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out
-        ${
-          menuOpen
-            ? "max-h-125 opacity-100 mt-3"
-            : "max-h-0 opacity-0 mt-0"
-        }`}
-      >
-        <div className="rounded-3xl bg-white shadow-xl px-6 py-6">
-          <ul className="flex flex-col items-center gap-6">
-            <li onClick={closeMenu}>
-              <NavbarList link="#" name="Home" />
-            </li>
-
-            <li onClick={closeMenu}>
-              <NavbarList link="#about" name="About Me" />
-            </li>
-
-            <li onClick={closeMenu}>
-              <NavbarList link="#tech-stack" name="Tech Stack" />
-            </li>
-
-            <li onClick={closeMenu}>
-              <NavbarList link="#project" name="Projects" />
-            </li>
-
-            <li onClick={closeMenu}>
-              <NavbarList link="#services" name="Services" />
-            </li>
-
-            <li onClick={closeMenu}>
-              <NavbarList link="#contact" name="Contact" />
-            </li>
-
-            <div className="pt-2 w-full flex justify-center">
-              <ButtonOne
-                name="Hire Me"
-                icon={<MoveUpRight size={20} />}
-                color="white"
-              />
-            </div>
-          </ul>
-        </div>
-      </div>
+      {/* Animated Mobile Menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
+            className="lg:hidden mx-auto mt-3 max-w-7xl rounded-3xl bg-white/95 px-6 py-6 shadow-[0_20px_40px_-15px_rgba(11,19,43,0.18)] backdrop-blur-xl"
+          >
+            <ul className="flex flex-col items-center gap-5">
+              {NAV_ITEMS.map((item) => (
+                <NavbarList
+                  key={item.id}
+                  link={item.link}
+                  name={item.name}
+                  isActive={activeId === item.id}
+                  onClick={closeMenu}
+                />
+              ))}
+              <li className="pt-2 w-full flex justify-center">
+                <ButtonOne
+                  link="#contact"
+                  name="Hire Me"
+                  icon={<MoveUpRight size={18} />}
+                  color="white"
+                  onClick={closeMenu}
+                />
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

@@ -4,91 +4,154 @@
   --black: #0b132b;
   --green: #9ef01a;
   --white: #f7fee7;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Roboto", sans-serif;
 }
 
-button.white:hover {
-  width: 100%;
-  background-color: transparent;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: var(--green);
   color: var(--black);
 }
 
-button.white {
+/* Offset anchor scroll position for fixed navbar */
+section[id],
+header[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Original button palette, refined transitions */
+.btn-black,
+.btn-white {
   background-color: var(--black);
+  color: #ffffff;
   border: 1px solid var(--black);
-  position: relative;
 }
 
-button.black {
-  background-color: black;
+.btn-black:hover,
+.btn-white:hover {
+  background-color: transparent;
+  color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(11, 19, 43, 0.35);
 }
 
-button.black:hover {
-  background-color: var(--black);
-  color: white;
-}
-
-button.secondary {
+.btn-secondary {
   background-color: transparent;
   color: var(--black);
   border: 1px solid var(--black);
 }
 
-button.secondary:hover {
+.btn-secondary:hover {
   background-color: var(--black);
   color: var(--white);
-  border: 1px solid var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(11, 19, 43, 0.3);
 }
 
-button.card-one {
-  background-color: white;
+.btn-card-one {
+  background-color: #ffffff;
   color: var(--black);
-  border: 1px solid var(--black);
-  text-transform: capitalize;
+  border: 1px solid #ffffff;
 }
 
-button.card-one:hover {
-  opacity: 90%;
-}
-
-button.card-two:hover {
-  background-color: white;
+.btn-card-one:hover {
+  background-color: var(--green);
+  border-color: var(--green);
   color: var(--black);
-  border: 1px solid var(--black);
+  transform: translateY(-1px);
 }
 
-button.card-two {
+.btn-card-two {
   background-color: transparent;
-  color: var(--white);
-  border: 1px solid var(--white);
-  text-transform: capitalize;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
+.btn-card-two:hover {
+  background-color: #ffffff;
+  color: var(--black);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
 
+.btn-green {
+  background-color: var(--green);
+  color: var(--black);
+  border: 1px solid var(--green);
+}
+
+.btn-green:hover {
+  background-color: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(11, 19, 43, 0.35);
+}
+
+/* Smooth tech stack marquee */
 @keyframes slide {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
-
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .slider-track {
   display: flex;
   width: max-content;
-  animation: slide 20s linear infinite;
+  animation: slide 24s linear infinite;
+  will-change: transform;
 }
 
+.slider-wrapper:hover .slider-track {
+  animation-play-state: paused;
+}
 
-/* Navbar */
+/* Accessible visible focus states */
+:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
 
-@media (min-width : 1536px) {
-  .navbar {
-    gap: 185px;
+@media (min-width: 1536px) {
+  #hero-inner {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  #hero {
-    padding: 0px 160px;
+  .slider-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
   }
 }
