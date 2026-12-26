@@ -35,9 +35,9 @@ const TechStack = () => {
       className="border-y border-[#e5e7eb] bg-white py-16 sm:py-20"
     >
       <Reveal className="text-center px-5">
-        <h5 className="uppercase text-xs sm:text-sm font-bold tracking-wider mb-1 text-[var(--green)]">
+        <p className="uppercase text-xs sm:text-sm font-bold tracking-wider mb-1 text-[var(--green)]">
           tech stack
-        </h5>
+        </p>
         <h2
           className="capitalize font-semibold text-2xl sm:text-4xl leading-tight text-[var(--black)]"
           style={{ fontFamily: "Poppins, sans-serif" }}
