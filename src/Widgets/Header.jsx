@@ -176,18 +176,18 @@ const Header = () => {
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.12, ease: EASE_OUT }}
-          className="relative flex w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[440px] justify-center lg:self-end"
+          className="relative flex w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[440px] items-center justify-center"
         >
           {/* Stylish Arch Backdrop Frame */}
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[82%] w-[88%] rounded-t-full bg-gradient-to-b from-white/55 via-white/25 to-transparent shadow-inner backdrop-blur-[2px]"
+            className="absolute inset-x-4 bottom-0 top-10 rounded-[2.5rem] rounded-t-full bg-gradient-to-b from-white/55 via-white/25 to-white/10 shadow-inner backdrop-blur-[2px]"
           />
 
           {/* Subtle Decorative Orbit Ring */}
           <div
             aria-hidden="true"
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 h-[78%] w-[94%] rounded-t-full border-t-2 border-x-2 border-dashed border-[var(--black)]/15"
+            className="absolute inset-x-2 bottom-2 top-8 rounded-[2.5rem] rounded-t-full border-2 border-dashed border-[var(--black)]/15"
           />
 
           {/* Portrait */}
